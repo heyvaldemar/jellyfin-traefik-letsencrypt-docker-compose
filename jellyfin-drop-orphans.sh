@@ -56,7 +56,7 @@ printf '%s\n' "$REPORT"
 # Read from the report already printed rather than scanning a second time: two
 # scans can disagree, and the one the operator is about to approve should be the
 # one they just read.
-printf '%s\n' "$REPORT" | grep -q '^  orphans:  [1-9]' || {
+printf '%s\n' "$REPORT" | grep '^  orphans:  [1-9]' >/dev/null || {
   echo "--> Nothing to remove."
   exit 0
 }

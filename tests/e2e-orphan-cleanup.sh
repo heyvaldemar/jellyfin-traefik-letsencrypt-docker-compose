@@ -101,7 +101,7 @@ wait_for_scan() {
   local elapsed=0
   sleep 3
   while [[ $elapsed -lt 180 ]]; do
-    if ! jf GET /ScheduledTasks | grep -q '"State":"Running"'; then sleep 4; return 0; fi
+    if ! jf GET /ScheduledTasks | grep '"State":"Running"' >/dev/null; then sleep 4; return 0; fi
     sleep 3; elapsed=$((elapsed + 3))
   done
   echo "  a scheduled task is still running after 180s" >&2
@@ -189,7 +189,7 @@ test_the_library_is_there_to_begin_with() {
   echo "  $c"
   grep -q 'movies=[1-9]' <<<"$c" || { echo "  no rows under /media/Movies" >&2; return 1; }
   grep -q 'shows=[1-9]'  <<<"$c" || { echo "  no rows under /media/Shows" >&2; return 1; }
-  fixture seed | grep -q 'seeded=[1-9]' || { echo "  could not seed dependent rows" >&2; return 1; }
+  fixture seed | grep 'seeded=[1-9]' >/dev/null || { echo "  could not seed dependent rows" >&2; return 1; }
   grep -q 'dangling=0' <<<"$(fixture counts)" || { echo "  seeded rows are already dangling" >&2; return 1; }
   echo "  dependent rows seeded for every item, none dangling"
 }

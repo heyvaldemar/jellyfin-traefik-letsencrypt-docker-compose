@@ -90,7 +90,7 @@ post_marker_backup() {
   local f elapsed=0
   while :; do
     f=$(bk "find ${BACKUPS_PATH} -name '${DATA_BACKUP_NAME}-*.tar.gz' -newer ${BACKUPS_PATH}/.e2e-stamp 2>/dev/null | sort | head -1")
-    if [[ -n "$f" ]] && docker logs "$BACKUPS_CONTAINER" 2>&1 | grep -qF "backup OK: $f"; then echo "$f"; return 0; fi
+    if [[ -n "$f" ]] && docker logs "$BACKUPS_CONTAINER" 2>&1 | grep -F "backup OK: $f" >/dev/null; then echo "$f"; return 0; fi
     [[ $elapsed -lt $CYCLE_WAIT ]] || return 1
     sleep 5; elapsed=$((elapsed + 5))
   done
